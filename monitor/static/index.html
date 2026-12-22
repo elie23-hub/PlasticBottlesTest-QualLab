@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plastic Bottles Test — Interview Progress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+    <header class="top">
+      <div class="top-copy">
+        <div class="brand">
+          <img class="brand-logo" src="./logo.png?v=3" alt="QualLab market research logo" />
+          <div class="brand-text">
+            <p class="eyebrow">Field monitoring</p>
+            <h1>Plastic Bottles Test</h1>
+          </div>
+        </div>
+        <p class="subtitle">
+          Live interview progress toward 80 completed interviews, 20 for each panel.
+          Quota counts use completed interviews only.
+        </p>
+      </div>
+      <div class="top-meta">
+        <p id="statusLine" class="status">Loading from Kobo…</p>
+        <div class="actions">
+          <button id="refreshBtn" type="button">Refresh from Kobo</button>
+          <button id="exportBtn" type="button" class="ghost">Export CSV</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary" id="summaryCards" aria-live="polite"></section>
+      <section class="summary panel-summary" id="panelCards" aria-live="polite"></section>
+
+      <section class="board">
+        <div class="board-head">
+          <div>
+            <h2>Quota by panel</h2>
+            <p>Counts and percentages for gender, age, nationality, city, and Nova consumption.</p>
+          </div>
+        </div>
+        <div class="quota-tabs" id="quotaTabs"></div>
+        <div class="quota-board" id="quotaBoard"></div>
+      </section>
+
+      <p id="errorBox" class="error" hidden></p>
+    </main>
+
+    <script src="./app.js?v=2"></script>
+  </body>
+</html>
