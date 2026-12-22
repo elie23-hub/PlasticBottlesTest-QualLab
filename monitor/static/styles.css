@@ -188,17 +188,22 @@ main { padding: 30px 44px 56px; }
 
 .quota-board {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  align-items: stretch;
 }
 
 .quota-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--line);
   border-radius: 28px;
   overflow: hidden;
   box-shadow: var(--shadow);
 }
-.quota-table-wrap { overflow-x: auto; }
+.quota-table-wrap { overflow-x: auto; flex: 1; }
 .quota-banner {
   display: flex;
   justify-content: space-between;
@@ -214,13 +219,22 @@ main { padding: 30px 44px 56px; }
 }
 .quota-banner p { margin: 4px 0 0; opacity: 0.86; font-size: 13px; }
 
-.quota-table { width: 100%; border-collapse: collapse; }
+.quota-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .quota-table th, .quota-table td {
-  padding: 14px 18px;
+  padding: 14px 16px;
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
+.quota-table th:first-child,
+.quota-table td:first-child { width: 46%; }
+.quota-table th:nth-child(2),
+.quota-table td:nth-child(2),
+.quota-table th:nth-child(3),
+.quota-table td:nth-child(3) { width: 16%; }
+.quota-table th:nth-child(4),
+.quota-table td:nth-child(4) { width: 22%; }
+.quota-table td:first-child { overflow-wrap: anywhere; }
 .quota-table th {
   color: var(--muted);
   font-size: 12px;
@@ -260,6 +274,7 @@ main { padding: 30px 44px 56px; }
   .brand-logo { height: 56px; }
   .actions { justify-content: flex-start; }
   .summary, .summary.panel-summary { grid-template-columns: 1fr; }
+  .quota-board { grid-template-columns: 1fr; }
   .quota-table,
   .quota-table tbody,
   .quota-table tr,
