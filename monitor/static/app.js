@@ -80,7 +80,6 @@ function renderQuota(quota) {
           <td class="count">${option.count}</td>
           <td class="pct">${option.pct}%</td>
           <td class="target">${target}</td>
-          <td><div class="mini-bar" aria-hidden="true"><span style="width:${Math.min(option.pct, 100)}%"></span></div></td>
         </tr>`;
     })
     .join("");
@@ -100,7 +99,6 @@ function renderQuota(quota) {
             <th>Count</th>
             <th>Percent</th>
             <th>Target</th>
-            <th>Share</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
