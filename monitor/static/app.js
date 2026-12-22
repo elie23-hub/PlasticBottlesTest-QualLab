@@ -36,7 +36,6 @@ function renderSummary(data) {
   summaryCards.innerHTML = [
     renderCard("Completed interviews", `${data.completed} / ${data.target_total}`, `${data.pct_of_target}% of target`, data.pct_of_target),
     renderCard("Remaining", data.remaining, "To reach 80"),
-    renderCard("All submissions", data.submissions, "Includes screener stops"),
     renderCard("Terminated", data.terminated, "Did not finish the test"),
   ].join("");
 
