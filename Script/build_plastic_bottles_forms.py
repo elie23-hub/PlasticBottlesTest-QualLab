@@ -87,22 +87,25 @@ def build_choices():
         ("5", "لا شيء مما سبق", "None of the above"),
     ])
     add_choices(c, "S2", yn_list())
-    add_choices(c, "S3", [("1", "أنثى", "Female"), ("2", "ذكر", "Male")])
+    add_choices(c, "S3", [
+        ("1", "أنثى — تحقق من الحصة واستمر (50%)", "Female — Check quota & continue (50%)"),
+        ("2", "ذكر — تحقق من الحصة واستمر (50%)", "Male — Check quota & continue (50%)"),
+    ])
     add_choices(c, "S4", [
-        ("1", "20-25 سنة", "20-25 years old"),
-        ("2", "26-30 سنة", "26-30 years old"),
-        ("3", "31-40 سنة", "31-40 years old"),
-        ("4", "41-50 سنة", "41-50 years old"),
+        ("1", "20-25 سنة — تحقق من الحصة واستمر -- (20%)", "20-25 years old — Check quota and Continue -- (20%)"),
+        ("2", "26-30 سنة — تحقق من الحصة واستمر -- (30%)", "26-30 years old — Check quota and Continue -- (30%)"),
+        ("3", "31-40 سنة — تحقق من الحصة واستمر -- (30%)", "31-40 years old — Check quota and Continue -- (30%)"),
+        ("4", "41-50 سنة — تحقق من الحصة واستمر -- (20%)", "41-50 years old — Check quota and Continue -- (20%)"),
         ("5", "أكثر من 50 سنة", "Above 50 years old"),
     ])
     add_choices(c, "S5", [
-        ("1", "سعودي", "Saudi Local"),
-        ("2", "عربي مقيم", "Expat Arab"),
+        ("1", "سعودي — تحقق من الحصة واستمر (70%)", "Saudi Local — Check quota & continue (70%)"),
+        ("2", "عربي مقيم — تحقق من الحصة واستمر (30%)", "Expat Arab — Check quota & continue (30%)"),
         ("3", "أخرى", "Any other"),
     ])
     add_choices(c, "S6", [
-        ("1", "الرياض", "Riyadh"),
-        ("2", "جدة", "Jeddah"),
+        ("1", "الرياض — تحقق من الحصة واستمر (50%)", "Riyadh — Check quota & continue (50%)"),
+        ("2", "جدة — تحقق من الحصة واستمر (50%)", "Jeddah — Check quota & continue (50%)"),
         ("3", "أخرى", "Others"),
     ])
     add_choices(c, "S7", [
@@ -140,9 +143,9 @@ def build_choices():
         ("96", "أخرى", "Others"),
     ])
     add_choices(c, "S10a", [
-        ("1", "بمفردها دون أي علامة تجارية أخرى. أشتري نوفا فقط في المنزل", "Alone without any other brand. I only buy Nova at home"),
-        ("2", "أستهلك نوفا ولكن أستهلك علامات تجارية أخرى أيضاً", "Consume Nova but consume other brands also"),
-        ("3", "لا أستهلك نوفا على الإطلاق", "Do not consume Nova at all"),
+        ("1", "بمفردها دون أي علامة تجارية أخرى. أشتري نوفا فقط في المنزل — حصة 50%", "Alone without any other brand. I only buy Nova at home — Quota of 50%"),
+        ("2", "أستهلك نوفا ولكن أستهلك علامات تجارية أخرى أيضاً — حصة 30%", "Consume Nova but consume other brands also — Quota of 30%"),
+        ("3", "لا أستهلك نوفا على الإطلاق — حصة 20%", "Do not consume Nova at all — Quota of 20%"),
     ])
     add_choices(c, "sat5", [
         ("1", "1 — غير راضٍ على الإطلاق", "1 — Not satisfied at all"),
@@ -736,14 +739,14 @@ def build_survey(panel):
     ))
     rows.append(R(
         "select_one yesno", "S9_2",
-        "مياه فوارة",
-        "Sparkling water",
+        "مياه فوارة — تحقق من الحصة واستمر",
+        "Sparkling water — Check quota & Continue",
         "true", rels["p9_rest"],
     ))
     rows.append(R(
         "select_one yesno", "S9_3",
-        "مشروبات غازية",
-        "Soft drinks",
+        "مشروبات غازية — تحقق من الحصة واستمر",
+        "Soft drinks — Check quota & Continue",
         "true", rels["p9_rest"],
     ))
     rows.append(R("end_group", "", "", "", "", ""))

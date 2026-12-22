@@ -214,9 +214,14 @@ def match_option(value, option: dict) -> bool:
         return False
     if raw == option["code"]:
         return True
-    if raw == normalize_answer(option["label"]):
-        return True
-    return raw in {normalize_answer(alias) for alias in option.get("aliases", ())}
+    labels = [option["label"], *option.get("aliases", ())]
+    for label in labels:
+        normalized = normalize_answer(label)
+        if not normalized:
+            continue
+        if raw == normalized or raw.startswith(normalized + " ") or raw.startswith(normalized + " —") or raw.startswith(normalized + " -"):
+            return True
+    return False
 
 
 def is_complete(row: dict) -> bool:
